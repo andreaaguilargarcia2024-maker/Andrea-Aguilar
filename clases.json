@@ -90,10 +90,10 @@
     "pasos": [
      {
       "en": 0,
-      "esfuerzo": 6,
+      "esfuerzo": 7,
       "rpm": "102",
-      "accion": "Llano: 4 sentado, 4 de pie en 2",
-      "frase": "Llano con saltos. Cuatro sentado, cuatro de pie en posición dos."
+      "accion": "Llano: running de pie en 2",
+      "frase": "Running. De pie en posición dos, piernas rápidas y sin rebotar."
      }
     ]
    },
