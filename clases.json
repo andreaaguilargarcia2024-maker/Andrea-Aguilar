@@ -27,7 +27,8 @@
       "accion": "Calentar con ritmo",
       "frase": "Bienvenidos. Carga ligera y entra en el ritmo."
      }
-    ]
+    ],
+    "ritmo": 1.0
    },
    {
     "titulo": "Hymn for the Weekend",
@@ -39,7 +40,8 @@
       "accion": "Llano, piernas sueltas",
       "frase": "Quita carga y suelta las piernas."
      }
-    ]
+    ],
+    "ritmo": 0.95
    },
    {
     "titulo": "Feel The Fire",
@@ -51,7 +53,8 @@
       "accion": "Empieza la montaña",
       "frase": "Empieza la montaña. Pon carga y sigue el ritmo."
      }
-    ]
+    ],
+    "ritmo": 1.0
    },
    {
     "titulo": "Can't Stop Us",
@@ -63,7 +66,8 @@
       "accion": "Montaña",
       "frase": "Seguimos subiendo. Un punto más."
      }
-    ]
+    ],
+    "ritmo": 1.02
    },
    {
     "titulo": "Touch The Fire",
@@ -75,7 +79,8 @@
       "accion": "Montaña, mantén",
       "frase": "Mantén la carga y el ritmo."
      }
-    ]
+    ],
+    "ritmo": 1.04
    },
    {
     "titulo": "The Spark Inside",
@@ -87,7 +92,8 @@
       "accion": "Lo más duro de la subida",
       "frase": "Un punto más. Aquí se nota."
      }
-    ]
+    ],
+    "ritmo": 1.05
    },
    {
     "titulo": "Desert Chant",
@@ -99,7 +105,8 @@
       "accion": "Respira",
       "frase": "Quita carga. Respira y bebe."
      }
-    ]
+    ],
+    "ritmo": 1.0
    },
    {
     "titulo": "Time",
@@ -111,7 +118,8 @@
       "accion": "Subida final",
       "frase": "Vuelve la carga. Vamos hacia la cima."
      }
-    ]
+    ],
+    "ritmo": 1.0
    },
    {
     "titulo": "A Sky Full of Stars",
@@ -123,7 +131,8 @@
       "accion": "Subida constante",
       "frase": "Un punto más. Ritmo constante."
      }
-    ]
+    ],
+    "ritmo": 1.02
    },
    {
     "titulo": "destroyer of worlds",
@@ -135,7 +144,8 @@
       "accion": "Carga máxima",
       "frase": "Carga máxima. Aguanta el ritmo."
      }
-    ]
+    ],
+    "ritmo": 1.07
    },
    {
     "titulo": "Free",
@@ -147,7 +157,8 @@
       "accion": "Clímax",
       "frase": "Esta es la cumbre. Todo lo que te queda."
      }
-    ]
+    ],
+    "ritmo": 1.05
    },
    {
     "titulo": "LET ME BE",
@@ -159,7 +170,8 @@
       "accion": "Baja y respira",
       "frase": "Lo tenéis. Quita carga y respira."
      }
-    ]
+    ],
+    "ritmo": 0.96
    },
    {
     "titulo": "Home To You",
@@ -171,7 +183,8 @@
       "accion": "Vuelta a la calma",
       "frase": "Muy suave. Gran trabajo, equipo."
      }
-    ]
+    ],
+    "ritmo": 0.95
    }
   ]
  }

@@ -97,9 +97,9 @@ struct Pantalla: View {
 
     private var tiempos: some View {
         HStack(alignment: .top) {
-            dato("Llevas", reloj(clase.hecho / clase.ritmo))
-            dato("Queda", reloj((clase.totalClase - clase.hecho) / clase.ritmo))
-            dato("Total", reloj(clase.totalClase / clase.ritmo))
+            dato("Llevas", reloj(clase.hecho))
+            dato("Queda", reloj(clase.totalClase - clase.hecho))
+            dato("Total", reloj(clase.totalClase))
         }
         .accessibilityElement(children: .combine)
     }
@@ -153,7 +153,7 @@ struct Pantalla: View {
 
     private var velocidad: some View {
         HStack(spacing: 12) {
-            Text("Velocidad de la música")
+            Text("Velocidad de esta canción")
             Spacer()
             Button { clase.cambiarRitmo(-0.02) } label: { Image(systemName: "minus").frame(width: 48, height: 48) }
                 .accessibilityLabel("Más lento")

@@ -33,6 +33,7 @@ final class Clase: NSObject, ObservableObject {
     @Published private(set) var inicios: [Double] = []
     @Published private(set) var finales: [Double] = []
     private var cortes = UserDefaults.standard.dictionary(forKey: "cortes") as? [String: [Double]] ?? [:]
+    private var ritmos = UserDefaults.standard.dictionary(forKey: "ritmos") as? [String: Double] ?? [:]
     private var ultima: MPMediaEntityPersistentID = 0
 
     override init() {
@@ -90,6 +91,7 @@ final class Clase: NSObject, ObservableObject {
         }
         aviso = canciones.isEmpty ? "Esta playlist está vacía." : ""
         montar()
+        ritmo = ritmoDe(0)
         actual = 0; segundo = inicios.first ?? 0; empezada = false; sonando = false
     }
 
@@ -198,20 +200,32 @@ final class Clase: NSObject, ObservableObject {
         UIApplication.shared.isIdleTimerDisabled = false
     }
 
+    // Velocidad propia de cada canción: la que elija el usuario manda sobre la de la clase.
+    func ritmoDe(_ i: Int) -> Double {
+        guard canciones.indices.contains(i) else { return 1 }
+        let titulo = canciones[i].title ?? ""
+        return ritmos[titulo] ?? guiaPara(titulo).ritmo ?? 1
+    }
+
     func cambiarRitmo(_ d: Double) {
         ritmo = min(1.2, max(0.85, ((ritmo + d) * 100).rounded() / 100))
+        if let t = tramoActual {
+            ritmos[canciones[t.cancion].title ?? ""] = ritmo
+            UserDefaults.standard.set(ritmos, forKey: "ritmos")
+        }
         if player.playbackState == .playing { player.currentPlaybackRate = Float(ritmo) }
     }
 
     func siguiente() { player.skipToNextItem() }
     func anterior() { player.skipToPreviousItem() }
 
-    var totalClase: Double { tramos.reduce(0) { $0 + $1.hasta - $1.desde } }
+    private func largo(_ i: Int) -> Double { inicios.indices.contains(i) ? (finales[i] - inicios[i]) / ritmoDe(i) : 0 }
+    var totalClase: Double { canciones.indices.reduce(0) { $0 + largo($1) } }
 
     // Tiempo de clase que ya ha pasado, contando las canciones anteriores.
     var hecho: Double {
         guard let t = tramoActual else { return 0 }
-        return tramos.filter { $0.cancion < t.cancion }.reduce(0) { $0 + $1.hasta - $1.desde } + max(0, segundo - inicioCancion)
+        return (0..<t.cancion).reduce(0) { $0 + largo($1) } + max(0, segundo - inicioCancion) / ritmo
     }
 
     var duracion: Double {
@@ -257,16 +271,17 @@ final class Clase: NSObject, ObservableObject {
         guard Date() > esperaHasta, let item = player.nowPlayingItem else { return }
         let estado = player.playbackState
         sonando = estado == .playing
-        // Cada canción nueva vuelve a velocidad normal: se reaplica el ritmo elegido.
-        if sonando, item.persistentID != ultima {
-            ultima = item.persistentID
-            if ritmo != 1 { player.currentPlaybackRate = Float(ritmo) }
-        }
         let i = player.indexOfNowPlayingItem
         let cancion: Int
         if i < canciones.count, canciones[i].persistentID == item.persistentID { cancion = i }
         else if let j = canciones.firstIndex(where: { $0.persistentID == item.persistentID }) { cancion = j }
         else { return }
+        // Cada canción nueva vuelve a velocidad normal: se reaplica el ritmo elegido.
+        if sonando, item.persistentID != ultima {
+            ultima = item.persistentID
+            ritmo = ritmoDe(cancion)
+            player.currentPlaybackRate = Float(ritmo)
+        }
         let t = player.currentPlaybackTime
         guard t.isFinite, t >= 0 else { return }
         if sonando, t < inicios[cancion] - 1 { player.currentPlaybackTime = inicios[cancion]; return }

@@ -17,6 +17,7 @@ struct GuiaCancion: Codable {
     let titulo: String
     var desde: Double? = nil
     var hasta: Double? = nil
+    var ritmo: Double? = nil
     let pasos: [Paso]
 }
 
