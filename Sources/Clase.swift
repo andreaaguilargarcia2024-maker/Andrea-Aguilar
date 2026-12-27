@@ -26,13 +26,33 @@ final class Clase: NSObject, ObservableObject, AVSpeechSynthesizerDelegate {
     private let player = MPMusicPlayerController.systemMusicPlayer
     private let locutor = AVSpeechSynthesizer()
     private var reloj: Timer?
-    private var empezada = false
+    @Published private(set) var empezada = false
+    private var esperaHasta = Date.distantPast
+    private var remotas: [ClaseGuiada] = []
     private var avisado = -1
     private var ultima: MPMediaEntityPersistentID = 0
 
     override init() {
         super.init()
         locutor.delegate = self
+        if let d = UserDefaults.standard.data(forKey: "clases"),
+           let c = try? JSONDecoder().decode([ClaseGuiada].self, from: d) { remotas = c }
+        bajarClases()
+    }
+
+    // Clases nuevas publicadas en el repositorio: se guardan para usarlas sin internet.
+    private func bajarClases() {
+        guard let url = URL(string: "https://raw.githubusercontent.com/andreaaguilargarcia2024-maker/Andrea-Aguilar/ignite-app/clases.json") else { return }
+        var pet = URLRequest(url: url)
+        pet.cachePolicy = .reloadIgnoringLocalCacheData
+        URLSession.shared.dataTask(with: pet) { datos, _, _ in
+            guard let d = datos, let c = try? JSONDecoder().decode([ClaseGuiada].self, from: d) else { return }
+            DispatchQueue.main.async {
+                UserDefaults.standard.set(d, forKey: "clases")
+                self.remotas = c
+                if !self.empezada, let l = self.listas.first(where: { ($0.name ?? "") == self.nombre }) { self.elegir(l) }
+            }
+        }.resume()
     }
 
     func conectar() {
@@ -75,6 +95,10 @@ final class Clase: NSObject, ObservableObject, AVSpeechSynthesizerDelegate {
 
     private func guiaPara(_ titulo: String) -> [Paso] {
         let t = limpio(titulo)
+        let suyas = remotas.filter { limpio(nombre).contains(limpio($0.lista)) }
+        for clase in suyas + remotas {
+            if let g = clase.canciones.first(where: { t.hasPrefix(limpio($0.titulo)) }) { return g.pasos }
+        }
         if let g = guia.first(where: { t.hasPrefix(limpio($0.titulo)) }) { return g.pasos }
         return [Paso(en: 0, esfuerzo: 6, rpm: "80-95", accion: "Ritmo constante",
                      frase: "Mantén un ritmo constante y escucha tu respiración.")]
@@ -115,9 +139,47 @@ final class Clase: NSObject, ObservableObject, AVSpeechSynthesizerDelegate {
     func siguiente() { player.skipToNextItem() }
     func anterior() { player.skipToPreviousItem() }
 
+    var duracion: Double {
+        guard let t = tramoActual else { return 1 }
+        return max(1, tramos.last(where: { $0.cancion == t.cancion })?.hasta ?? 1)
+    }
+
+    func irA(_ s: Double) {
+        guard empezada else { return }
+        let t = min(max(0, s), duracion - 1)
+        player.currentPlaybackTime = t
+        segundo = t
+        esperaHasta = Date().addingTimeInterval(0.7)
+        avisado = -1
+    }
+
+    func irACancion(_ i: Int) {
+        guard canciones.indices.contains(i) else { return }
+        if !empezada { empezar() }
+        player.nowPlayingItem = canciones[i]
+        player.play()
+        avisado = -1
+    }
+
+    func reiniciarClase() {
+        guard empezada else { return }
+        player.stop()
+        empezada = false
+        actual = 0
+        segundo = 0
+        empezar()
+    }
+
+    func rpm(_ texto: String) -> String {
+        guard ritmo != 1 else { return texto }
+        return texto.split(separator: "-").map { p in
+            Int(p).map { String(Int((Double($0) * ritmo).rounded())) } ?? String(p)
+        }.joined(separator: "-")
+    }
+
     // La guía sigue siempre a la canción y al segundo que suenan de verdad.
     private func mirar() {
-        guard let item = player.nowPlayingItem else { return }
+        guard Date() > esperaHasta, let item = player.nowPlayingItem else { return }
         let estado = player.playbackState
         sonando = estado == .playing
         // Cada canción nueva vuelve a velocidad normal: se reaplica el ritmo elegido.

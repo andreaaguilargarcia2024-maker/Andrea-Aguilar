@@ -17,6 +17,8 @@ func reloj(_ s: Double) -> String {
 
 struct Pantalla: View {
     @StateObject private var clase = Clase()
+    @State private var arrastre: Double?
+    @State private var confirmar = false
 
     var body: some View {
         ScrollView {
@@ -34,9 +36,11 @@ struct Pantalla: View {
                     guiaActual(t)
                     Perfil(tramos: clase.tramos, actual: clase.actual).frame(height: 140)
                     if let s = clase.tramoSiguiente {
-                        Text("Después: \(s.paso.accion), \(s.paso.rpm) RPM, esfuerzo \(s.paso.esfuerzo)")
+                        Text("Después: \(s.paso.accion), \(clase.rpm(s.paso.rpm)) RPM, esfuerzo \(s.paso.esfuerzo)")
                     }
+                    barra
                     mandos
+                    reinicios
                     velocidad
                     lista(t.cancion)
                 }
@@ -57,7 +61,7 @@ struct Pantalla: View {
             Text(t.paso.frase).font(.title3)
             HStack(alignment: .top) {
                 dato("Cambia en", reloj((t.hasta - clase.segundo) / clase.ritmo))
-                dato("RPM", t.paso.rpm)
+                dato("RPM", clase.rpm(t.paso.rpm))
                 dato("Esfuerzo", "\(t.paso.esfuerzo)")
             }
         }
@@ -89,6 +93,40 @@ struct Pantalla: View {
         }
     }
 
+    private var barra: some View {
+        VStack(spacing: 2) {
+            Slider(value: Binding(get: { min(arrastre ?? clase.segundo, clase.duracion) }, set: { arrastre = $0 }),
+                   in: 0...clase.duracion) { tocando in
+                if !tocando, let a = arrastre { clase.irA(a); arrastre = nil }
+            }
+            .accessibilityLabel("Posición en la canción")
+            HStack {
+                Text(reloj(arrastre ?? clase.segundo))
+                Spacer()
+                Text(reloj(clase.duracion))
+            }
+            .font(.footnote).monospacedDigit().opacity(0.8)
+        }
+        .disabled(!clase.empezada)
+    }
+
+    private var reinicios: some View {
+        HStack(spacing: 12) {
+            Button { clase.irA(0) } label: {
+                Label("Reiniciar canción", systemImage: "arrow.counterclockwise").frame(maxWidth: .infinity, minHeight: 48)
+            }
+            Button { confirmar = true } label: {
+                Label("Reiniciar clase", systemImage: "backward.end.fill").frame(maxWidth: .infinity, minHeight: 48)
+            }
+        }
+        .font(.subheadline.bold())
+        .disabled(!clase.empezada)
+        .confirmationDialog("¿Volver a empezar la clase desde la primera canción?", isPresented: $confirmar, titleVisibility: .visible) {
+            Button("Reiniciar clase", role: .destructive) { clase.reiniciarClase() }
+            Button("Cancelar", role: .cancel) {}
+        }
+    }
+
     private var velocidad: some View {
         HStack(spacing: 12) {
             Text("Velocidad de la música")
@@ -104,11 +142,13 @@ struct Pantalla: View {
     private func lista(_ suena: Int) -> some View {
         VStack(alignment: .leading, spacing: 10) {
             ForEach(Array(clase.canciones.enumerated()), id: \.offset) { i, c in
-                HStack {
+                Button { clase.irACancion(i) } label: { HStack {
                     Text("\(i + 1). \(c.title ?? "")")
                     Spacer()
                     Text(reloj(c.playbackDuration)).monospacedDigit()
                 }
+                .frame(minHeight: 40).multilineTextAlignment(.leading).contentShape(Rectangle()) }
+                .buttonStyle(.plain)
                 .foregroundColor(i == suena ? coral : claro)
             }
         }

@@ -1,5 +1,5 @@
 // Guía por canción. en = segundo de la canción en que empieza el cambio.
-struct Paso {
+struct Paso: Codable {
     let en: Double
     let esfuerzo: Int
     let rpm: String
@@ -7,7 +7,12 @@ struct Paso {
     let frase: String
 }
 
-struct GuiaCancion {
+struct ClaseGuiada: Codable {
+    let lista: String
+    let canciones: [GuiaCancion]
+}
+
+struct GuiaCancion: Codable {
     let titulo: String
     let pasos: [Paso]
 }
