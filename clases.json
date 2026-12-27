@@ -5,13 +5,13 @@
    "Tactical Training",
    "Feel The Fire",
    "Can't Stop Us",
-   "Touch The Fire",
+   "destroyer of worlds",
    "Hymn for the Weekend",
    "Desert Chant",
+   "Touch The Fire",
    "The Spark Inside",
    "Time",
    "A Sky Full of Stars",
-   "destroyer of worlds",
    "Free",
    "LET ME BE",
    "Home To You"
@@ -57,15 +57,15 @@
     ]
    },
    {
-    "titulo": "Touch The Fire",
+    "titulo": "destroyer of worlds",
     "ritmo": 1.04,
     "pasos": [
      {
       "en": 0,
       "esfuerzo": 8,
       "rpm": "61",
-      "accion": "Montaña 1, arriba",
-      "frase": "Último tramo de esta montaña. Un punto más."
+      "accion": "Montaña 1, cima",
+      "frase": "Cima de la primera montaña. Un punto más."
      }
     ]
    },
@@ -96,15 +96,28 @@
     ]
    },
    {
-    "titulo": "The Spark Inside",
+    "titulo": "Touch The Fire",
     "ritmo": 1.02,
+    "pasos": [
+     {
+      "en": 0,
+      "esfuerzo": 6,
+      "rpm": "61",
+      "accion": "Montaña final, empieza",
+      "frase": "Montaña final. Pon carga."
+     }
+    ]
+   },
+   {
+    "titulo": "The Spark Inside",
+    "ritmo": 1.03,
     "pasos": [
      {
       "en": 0,
       "esfuerzo": 7,
       "rpm": "61",
-      "accion": "Montaña final, empieza",
-      "frase": "Montaña final. Pon carga."
+      "accion": "Montaña final, sube",
+      "frase": "Seguimos subiendo. Un punto más."
      }
     ]
    },
@@ -116,7 +129,7 @@
       "en": 0,
       "esfuerzo": 8,
       "rpm": "64",
-      "accion": "Montaña final, sube",
+      "accion": "Montaña final, más arriba",
       "frase": "Un punto más. Vamos hacia arriba."
      }
     ]
@@ -127,23 +140,10 @@
     "pasos": [
      {
       "en": 0,
-      "esfuerzo": 8,
-      "rpm": "64",
-      "accion": "Montaña final, constante",
-      "frase": "Mantén la carga y el ritmo."
-     }
-    ]
-   },
-   {
-    "titulo": "destroyer of worlds",
-    "ritmo": 1.07,
-    "pasos": [
-     {
-      "en": 0,
       "esfuerzo": 9,
-      "rpm": "61",
-      "accion": "Montaña final, carga máxima",
-      "frase": "Carga máxima. Aguanta el ritmo."
+      "rpm": "64",
+      "accion": "Montaña final, antes de la cumbre",
+      "frase": "Mantén la carga. La cumbre está cerca."
      }
     ]
    },
