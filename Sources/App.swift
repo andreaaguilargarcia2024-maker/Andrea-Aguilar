@@ -42,6 +42,7 @@ struct Pantalla: View {
                     barra
                     mandos
                     reinicios
+                    cortes
                     velocidad
                     lista(t.cancion)
                 }
@@ -105,8 +106,8 @@ struct Pantalla: View {
 
     private var barra: some View {
         VStack(spacing: 2) {
-            Slider(value: Binding(get: { min(arrastre ?? clase.segundo, clase.duracion) }, set: { arrastre = $0 }),
-                   in: 0...clase.duracion) { tocando in
+            Slider(value: Binding(get: { min(max(arrastre ?? clase.segundo, clase.inicioCancion), clase.duracion) }, set: { arrastre = $0 }),
+                   in: clase.inicioCancion...max(clase.duracion, clase.inicioCancion + 1)) { tocando in
                 if !tocando, let a = arrastre { clase.irA(a); arrastre = nil }
             }
             .accessibilityLabel("Posición en la canción")
@@ -137,6 +138,19 @@ struct Pantalla: View {
         }
     }
 
+    private var cortes: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text("Cortar esta canción").font(.footnote).opacity(0.8)
+            HStack(spacing: 10) {
+                Button { clase.cortar(inicio: true) } label: { Text("Empieza aquí").frame(maxWidth: .infinity, minHeight: 48) }
+                Button { clase.cortar(inicio: false) } label: { Text("Termina aquí").frame(maxWidth: .infinity, minHeight: 48) }
+                Button { clase.quitarCortes() } label: { Text("Entera").frame(maxWidth: .infinity, minHeight: 48) }
+            }
+            .font(.subheadline.bold())
+        }
+        .disabled(!clase.empezada)
+    }
+
     private var velocidad: some View {
         HStack(spacing: 12) {
             Text("Velocidad de la música")
@@ -155,7 +169,7 @@ struct Pantalla: View {
                 Button { clase.irACancion(i) } label: { HStack {
                     Text("\(i + 1). \(c.title ?? "")")
                     Spacer()
-                    Text(reloj(c.playbackDuration)).monospacedDigit()
+                    Text(reloj(clase.finales.indices.contains(i) ? clase.finales[i] - clase.inicios[i] : c.playbackDuration)).monospacedDigit()
                 }
                 .frame(minHeight: 40).multilineTextAlignment(.leading).contentShape(Rectangle()) }
                 .buttonStyle(.plain)

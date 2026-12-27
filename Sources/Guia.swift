@@ -15,6 +15,8 @@ struct ClaseGuiada: Codable {
 
 struct GuiaCancion: Codable {
     let titulo: String
+    var desde: Double? = nil
+    var hasta: Double? = nil
     let pasos: [Paso]
 }
 

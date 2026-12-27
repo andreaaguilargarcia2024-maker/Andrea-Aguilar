@@ -30,6 +30,9 @@ final class Clase: NSObject, ObservableObject {
     private var esperaHasta = Date.distantPast
     private var remotas: [ClaseGuiada] = []
     private var avisado = -1
+    @Published private(set) var inicios: [Double] = []
+    @Published private(set) var finales: [Double] = []
+    private var cortes = UserDefaults.standard.dictionary(forKey: "cortes") as? [String: [Double]] ?? [:]
     private var ultima: MPMediaEntityPersistentID = 0
 
     override init() {
@@ -86,17 +89,65 @@ final class Clase: NSObject, ObservableObject {
                 .map { $0.element }
         }
         aviso = canciones.isEmpty ? "Esta playlist está vacía." : ""
+        montar()
+        actual = 0; segundo = inicios.first ?? 0; empezada = false; sonando = false
+    }
+
+    // Convierte canciones, cortes y guía en los tramos de la clase.
+    private func montar() {
         var nuevos: [Tramo] = []
+        inicios = []; finales = []
         for (i, c) in canciones.enumerated() {
             let dura = c.playbackDuration > 0 ? c.playbackDuration : 240
-            let pasos = guiaPara(c.title ?? "").filter { $0.en < dura }
+            let g = guiaPara(c.title ?? "")
+            let mio = cortes[c.title ?? ""] ?? [-1, -1]
+            var ini = mio[0] >= 0 ? mio[0] : (g.desde ?? 0)
+            var fin = mio[1] >= 0 ? mio[1] : (g.hasta ?? dura)
+            fin = min(fin, dura)
+            if fin - ini < 10 { ini = 0; fin = dura }
+            inicios.append(ini); finales.append(fin)
+            let pasos = g.pasos.filter { $0.en < fin }
             for (j, p) in pasos.enumerated() {
-                let fin = j + 1 < pasos.count ? pasos[j + 1].en : dura
-                nuevos.append(Tramo(id: nuevos.count, cancion: i, desde: p.en, hasta: fin, paso: p))
+                let a = max(p.en, ini)
+                let b = j + 1 < pasos.count ? pasos[j + 1].en : fin
+                if b > a { nuevos.append(Tramo(id: nuevos.count, cancion: i, desde: a, hasta: b, paso: p)) }
             }
         }
         tramos = nuevos
-        actual = 0; segundo = 0; empezada = false; sonando = false
+        if actual >= tramos.count { actual = 0 }
+    }
+
+    // Cortes hechos por el usuario: se guardan por título de canción.
+    func cortar(inicio: Bool) {
+        guard let t = tramoActual else { return }
+        let titulo = canciones[t.cancion].title ?? ""
+        var c = cortes[titulo] ?? [-1, -1]
+        c[inicio ? 0 : 1] = segundo
+        let ini = c[0] >= 0 ? c[0] : 0
+        let fin = c[1] >= 0 ? c[1] : canciones[t.cancion].playbackDuration
+        guard fin - ini >= 10 else { aviso = "El corte dejaría menos de 10 segundos de canción."; return }
+        aviso = ""
+        cortes[titulo] = c
+        guardarCortes()
+    }
+
+    func quitarCortes() {
+        guard let t = tramoActual else { return }
+        cortes[canciones[t.cancion].title ?? ""] = [0, 100000]
+        guardarCortes()
+    }
+
+    private func guardarCortes() {
+        UserDefaults.standard.set(cortes, forKey: "cortes")
+        let cancion = tramoActual?.cancion ?? 0
+        montar()
+        actual = tramos.lastIndex(where: { $0.cancion == cancion && $0.desde <= segundo })
+            ?? tramos.firstIndex(where: { $0.cancion == cancion }) ?? 0
+    }
+
+    var inicioCancion: Double {
+        guard let t = tramoActual, inicios.indices.contains(t.cancion) else { return 0 }
+        return inicios[t.cancion]
     }
 
     private func limpio(_ s: String) -> String {
@@ -104,15 +155,15 @@ final class Clase: NSObject, ObservableObject {
             .replacingOccurrences(of: "’", with: "'")
     }
 
-    private func guiaPara(_ titulo: String) -> [Paso] {
+    private func guiaPara(_ titulo: String) -> GuiaCancion {
         let t = limpio(titulo)
         let suyas = remotas.filter { limpio(nombre).contains(limpio($0.lista)) }
         for clase in suyas + remotas {
-            if let g = clase.canciones.first(where: { t.hasPrefix(limpio($0.titulo)) }) { return g.pasos }
+            if let g = clase.canciones.first(where: { t.hasPrefix(limpio($0.titulo)) }) { return g }
         }
-        if let g = guia.first(where: { t.hasPrefix(limpio($0.titulo)) }) { return g.pasos }
-        return [Paso(en: 0, esfuerzo: 6, rpm: "80-95", accion: "Ritmo constante",
-                     frase: "Mantén un ritmo constante y escucha tu respiración.")]
+        if let g = guia.first(where: { t.hasPrefix(limpio($0.titulo)) }) { return g }
+        return GuiaCancion(titulo: titulo, pasos: [Paso(en: 0, esfuerzo: 6, rpm: "80-95", accion: "Ritmo constante",
+                     frase: "Mantén un ritmo constante y escucha tu respiración.")])
     }
 
     func alternar() { sonando ? pausar() : empezar() }
@@ -120,7 +171,12 @@ final class Clase: NSObject, ObservableObject {
     private func empezar() {
         guard !canciones.isEmpty else { return }
         if !empezada {
-            player.setQueue(with: MPMediaItemCollection(items: canciones))
+            let cola = MPMusicPlayerMediaItemQueueDescriptor(itemCollection: MPMediaItemCollection(items: canciones))
+            for (i, c) in canciones.enumerated() {
+                if inicios[i] > 0 { cola.setStartTime(inicios[i], for: c) }
+                if finales[i] < c.playbackDuration - 1 { cola.setEndTime(finales[i], for: c) }
+            }
+            player.setQueue(with: cola)
             player.shuffleMode = .off
             player.repeatMode = .none
             empezada = true
@@ -155,7 +211,7 @@ final class Clase: NSObject, ObservableObject {
     // Tiempo de clase que ya ha pasado, contando las canciones anteriores.
     var hecho: Double {
         guard let t = tramoActual else { return 0 }
-        return tramos.filter { $0.cancion < t.cancion }.reduce(0) { $0 + $1.hasta - $1.desde } + segundo
+        return tramos.filter { $0.cancion < t.cancion }.reduce(0) { $0 + $1.hasta - $1.desde } + max(0, segundo - inicioCancion)
     }
 
     var duracion: Double {
@@ -165,7 +221,7 @@ final class Clase: NSObject, ObservableObject {
 
     func irA(_ s: Double) {
         guard empezada else { return }
-        let t = min(max(0, s), duracion - 1)
+        let t = min(max(inicioCancion, s), duracion - 1)
         player.currentPlaybackTime = t
         segundo = t
         esperaHasta = Date().addingTimeInterval(0.7)
@@ -213,6 +269,12 @@ final class Clase: NSObject, ObservableObject {
         else { return }
         let t = player.currentPlaybackTime
         guard t.isFinite, t >= 0 else { return }
+        if sonando, t < inicios[cancion] - 1 { player.currentPlaybackTime = inicios[cancion]; return }
+        if sonando, t > finales[cancion] + 0.4, finales[cancion] < item.playbackDuration - 1 {
+            esperaHasta = Date().addingTimeInterval(1)
+            player.skipToNextItem()
+            return
+        }
         segundo = t
         guard let n = tramos.lastIndex(where: { $0.cancion == cancion && $0.desde <= t }) else { return }
         if n != actual {
