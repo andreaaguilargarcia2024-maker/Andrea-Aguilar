@@ -33,6 +33,7 @@ struct Pantalla: View {
                 }
                 if !clase.aviso.isEmpty { Text(clase.aviso) }
                 if let t = clase.tramoActual {
+                    tiempos
                     guiaActual(t)
                     Perfil(tramos: clase.tramos, actual: clase.actual).frame(height: 140)
                     if let s = clase.tramoSiguiente {
@@ -91,6 +92,15 @@ struct Pantalla: View {
             }
             .accessibilityLabel(clase.voz ? "Quitar la voz" : "Activar la voz")
         }
+    }
+
+    private var tiempos: some View {
+        HStack(alignment: .top) {
+            dato("Llevas", reloj(clase.hecho / clase.ritmo))
+            dato("Queda", reloj((clase.totalClase - clase.hecho) / clase.ritmo))
+            dato("Total", reloj(clase.totalClase / clase.ritmo))
+        }
+        .accessibilityElement(children: .combine)
     }
 
     private var barra: some View {

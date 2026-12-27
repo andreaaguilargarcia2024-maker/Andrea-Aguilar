@@ -139,6 +139,14 @@ final class Clase: NSObject, ObservableObject, AVSpeechSynthesizerDelegate {
     func siguiente() { player.skipToNextItem() }
     func anterior() { player.skipToPreviousItem() }
 
+    var totalClase: Double { tramos.reduce(0) { $0 + $1.hasta - $1.desde } }
+
+    // Tiempo de clase que ya ha pasado, contando las canciones anteriores.
+    var hecho: Double {
+        guard let t = tramoActual else { return 0 }
+        return tramos.filter { $0.cancion < t.cancion }.reduce(0) { $0 + $1.hasta - $1.desde } + segundo
+    }
+
     var duracion: Double {
         guard let t = tramoActual else { return 1 }
         return max(1, tramos.last(where: { $0.cancion == t.cancion })?.hasta ?? 1)
