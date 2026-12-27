@@ -10,7 +10,7 @@ struct Tramo: Identifiable {
     let paso: Paso
 }
 
-final class Clase: NSObject, ObservableObject, AVSpeechSynthesizerDelegate {
+final class Clase: NSObject, ObservableObject {
     @Published var listas: [MPMediaPlaylist] = []
     @Published var nombre = ""
     @Published var canciones: [MPMediaItem] = []
@@ -34,7 +34,8 @@ final class Clase: NSObject, ObservableObject, AVSpeechSynthesizerDelegate {
 
     override init() {
         super.init()
-        locutor.delegate = self
+        // Solo mezclar, nunca .duckOthers: la voz suena encima y la música no baja de volumen.
+        try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .default, options: [.mixWithOthers])
         if let d = UserDefaults.standard.data(forKey: "clases"),
            let c = try? JSONDecoder().decode([ClaseGuiada].self, from: d) { remotas = c }
         bajarClases()
@@ -230,22 +231,10 @@ final class Clase: NSObject, ObservableObject, AVSpeechSynthesizerDelegate {
 
     private func decir(_ texto: String) {
         guard voz else { return }
-        let s = AVAudioSession.sharedInstance()
-        try? s.setCategory(.playback, mode: .voicePrompt, options: [.duckOthers])
-        try? s.setActive(true)
         locutor.stopSpeaking(at: .immediate)
         let u = AVSpeechUtterance(string: texto)
         u.voice = AVSpeechSynthesisVoice(language: "es-ES")
+        u.volume = 1
         locutor.speak(u)
-    }
-
-    func speechSynthesizer(_ s: AVSpeechSynthesizer, didFinish u: AVSpeechUtterance) { soltar() }
-    func speechSynthesizer(_ s: AVSpeechSynthesizer, didCancel u: AVSpeechUtterance) { soltar() }
-    private func soltar() {
-        DispatchQueue.main.async {
-            if !self.locutor.isSpeaking {
-                try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
-            }
-        }
     }
 }
