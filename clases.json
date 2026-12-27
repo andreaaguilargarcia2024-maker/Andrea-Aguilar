@@ -1,28 +1,43 @@
 [
  {
   "lista": "IGNITE",
+  "orden": [
+   "Tactical Training",
+   "Hymn for the Weekend",
+   "Feel The Fire",
+   "Can't Stop Us",
+   "Touch The Fire",
+   "The Spark Inside",
+   "Desert Chant",
+   "Time",
+   "A Sky Full of Stars",
+   "destroyer of worlds",
+   "Free",
+   "LET ME BE",
+   "Home To You"
+  ],
   "canciones": [
    {
-    "titulo": "Home To You",
+    "titulo": "Tactical Training",
     "pasos": [
      {
       "en": 0,
-      "esfuerzo": 3,
-      "rpm": "64",
-      "accion": "Calentar, sentado",
-      "frase": "Bienvenidos. Resistencia ligera y sigue el bombo."
+      "esfuerzo": 4,
+      "rpm": "75",
+      "accion": "Calentar con ritmo",
+      "frase": "Bienvenidos. Carga ligera y entra en el ritmo."
      }
     ]
    },
    {
-    "titulo": "LET ME BE",
+    "titulo": "Hymn for the Weekend",
     "pasos": [
      {
       "en": 0,
       "esfuerzo": 5,
-      "rpm": "57",
-      "accion": "Activar con carga",
-      "frase": "Suma resistencia. Pedalada lenta y con fuerza."
+      "rpm": "95-102",
+      "accion": "Llano, piernas sueltas",
+      "frase": "Quita carga y suelta las piernas."
      }
     ]
    },
@@ -34,7 +49,7 @@
       "esfuerzo": 6,
       "rpm": "61",
       "accion": "Empieza la montaña",
-      "frase": "Primera rampa. Resistencia de montaña y ritmo constante."
+      "frase": "Empieza la montaña. Pon carga y sigue el ritmo."
      }
     ]
    },
@@ -45,32 +60,8 @@
       "en": 0,
       "esfuerzo": 7,
       "rpm": "61",
-      "accion": "Montaña, sube carga",
-      "frase": "Seguimos subiendo. Arriba en las subidas de la música."
-     }
-    ]
-   },
-   {
-    "titulo": "Hymn for the Weekend",
-    "pasos": [
-     {
-      "en": 0,
-      "esfuerzo": 5,
-      "rpm": "95-102",
-      "accion": "Llano, piernas rápidas",
-      "frase": "Quita resistencia y suelta las piernas. Bebe agua."
-     }
-    ]
-   },
-   {
-    "titulo": "Tactical Training",
-    "pasos": [
-     {
-      "en": 0,
-      "esfuerzo": 7,
-      "rpm": "75",
-      "accion": "Fuerza y ritmo",
-      "frase": "Añade resistencia y marca cada golpe."
+      "accion": "Montaña",
+      "frase": "Seguimos subiendo. Un punto más."
      }
     ]
    },
@@ -81,8 +72,8 @@
       "en": 0,
       "esfuerzo": 7,
       "rpm": "61",
-      "accion": "Segunda montaña",
-      "frase": "Segunda montaña. Carga pesada."
+      "accion": "Montaña, mantén",
+      "frase": "Mantén la carga y el ritmo."
      }
     ]
    },
@@ -94,7 +85,7 @@
       "esfuerzo": 8,
       "rpm": "61",
       "accion": "Lo más duro de la subida",
-      "frase": "Un punto más. Arriba cuando la música lo pida."
+      "frase": "Un punto más. Aquí se nota."
      }
     ]
    },
@@ -105,8 +96,8 @@
       "en": 0,
       "esfuerzo": 4,
       "rpm": "60-70",
-      "accion": "Respira, sentado",
-      "frase": "Quita resistencia. Respira hondo y bebe."
+      "accion": "Respira",
+      "frase": "Quita carga. Respira y bebe."
      }
     ]
    },
@@ -115,10 +106,10 @@
     "pasos": [
      {
       "en": 0,
-      "esfuerzo": 8,
+      "esfuerzo": 7,
       "rpm": "64",
-      "accion": "A la cumbre",
-      "frase": "Vuelve la resistencia. Crece con la música."
+      "accion": "Subida final",
+      "frase": "Vuelve la carga. Vamos hacia la cima."
      }
     ]
    },
@@ -129,8 +120,8 @@
       "en": 0,
       "esfuerzo": 8,
       "rpm": "64",
-      "accion": "Montaña, ritmo constante",
-      "frase": "Seguimos subiendo. Carga de montaña y ritmo constante. Disfruta la canción."
+      "accion": "Subida constante",
+      "frase": "Un punto más. Ritmo constante."
      }
     ]
    },
@@ -142,7 +133,7 @@
       "esfuerzo": 9,
       "rpm": "61",
       "accion": "Carga máxima",
-      "frase": "Carga y ritmo. Baja un punto si lo necesitas."
+      "frase": "Carga máxima. Aguanta el ritmo."
      }
     ]
    },
@@ -153,8 +144,32 @@
       "en": 0,
       "esfuerzo": 10,
       "rpm": "64",
-      "accion": "Clímax de la montaña",
-      "frase": "Última rampa y la mejor. ¡Todo lo que te queda!"
+      "accion": "Clímax",
+      "frase": "Esta es la cumbre. Todo lo que te queda."
+     }
+    ]
+   },
+   {
+    "titulo": "LET ME BE",
+    "pasos": [
+     {
+      "en": 0,
+      "esfuerzo": 3,
+      "rpm": "57",
+      "accion": "Baja y respira",
+      "frase": "Lo tenéis. Quita carga y respira."
+     }
+    ]
+   },
+   {
+    "titulo": "Home To You",
+    "pasos": [
+     {
+      "en": 0,
+      "esfuerzo": 2,
+      "rpm": "60",
+      "accion": "Vuelta a la calma",
+      "frase": "Muy suave. Gran trabajo, equipo."
      }
     ]
    }
