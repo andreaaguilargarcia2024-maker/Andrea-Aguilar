@@ -40,8 +40,8 @@
       "en": 0,
       "esfuerzo": 7,
       "rpm": "75",
-      "accion": "Llano rápido, saltos de 4",
-      "frase": "Saltos de cuatro. Cuatro arriba, cuatro abajo."
+      "accion": "Llano: 4 sentado, 4 de pie en 2",
+      "frase": "Saltos. Cuatro sentado, cuatro de pie en posición dos."
      }
     ]
    },
@@ -92,8 +92,8 @@
       "en": 0,
       "esfuerzo": 6,
       "rpm": "102",
-      "accion": "Llano rápido, saltos de 4",
-      "frase": "Llano. Saltos de cuatro: cuatro arriba, cuatro abajo."
+      "accion": "Llano: 4 sentado, 4 de pie en 2",
+      "frase": "Llano con saltos. Cuatro sentado, cuatro de pie en posición dos."
      }
     ]
    },
@@ -105,8 +105,8 @@
       "en": 0,
       "esfuerzo": 7,
       "rpm": "87",
-      "accion": "Llano rápido, saltos de 4",
-      "frase": "Seguimos en llano. Cuatro arriba, cuatro abajo."
+      "accion": "Llano: 4 sentado, 4 de pie en 2",
+      "frase": "Seguimos. Cuatro sentado, cuatro de pie en posición dos."
      }
     ]
    },
