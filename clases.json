@@ -2,11 +2,13 @@
  {
   "lista": "IGNITE",
   "orden": [
+   "Blinding Lights",
    "Tactical Training",
    "Feel The Fire",
    "Can't Stop Us",
    "destroyer of worlds",
    "Hymn for the Weekend",
+   "Afterglow",
    "Desert Chant",
    "Touch The Fire",
    "The Spark Inside",
@@ -18,15 +20,28 @@
   ],
   "canciones": [
    {
+    "titulo": "Blinding Lights",
+    "ritmo": 1.0,
+    "pasos": [
+     {
+      "en": 0,
+      "esfuerzo": 5,
+      "rpm": "86",
+      "accion": "Llano rápido, calienta",
+      "frase": "Bienvenidos. Carga ligera y piernas rápidas."
+     }
+    ]
+   },
+   {
     "titulo": "Tactical Training",
     "ritmo": 1.1,
     "pasos": [
      {
       "en": 0,
-      "esfuerzo": 5,
+      "esfuerzo": 7,
       "rpm": "75",
-      "accion": "Llano 1",
-      "frase": "Bienvenidos. Carga ligera, piernas ágiles."
+      "accion": "Llano rápido, saltos de 4",
+      "frase": "Saltos de cuatro. Cuatro arriba, cuatro abajo."
      }
     ]
    },
@@ -75,10 +90,23 @@
     "pasos": [
      {
       "en": 0,
-      "esfuerzo": 5,
-      "rpm": "95-102",
-      "accion": "Llano 2",
-      "frase": "Quita carga y suelta las piernas."
+      "esfuerzo": 6,
+      "rpm": "102",
+      "accion": "Llano rápido, saltos de 4",
+      "frase": "Llano. Saltos de cuatro: cuatro arriba, cuatro abajo."
+     }
+    ]
+   },
+   {
+    "titulo": "Afterglow",
+    "ritmo": 1.0,
+    "pasos": [
+     {
+      "en": 0,
+      "esfuerzo": 7,
+      "rpm": "87",
+      "accion": "Llano rápido, saltos de 4",
+      "frase": "Seguimos en llano. Cuatro arriba, cuatro abajo."
      }
     ]
    },
