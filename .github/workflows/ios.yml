@@ -1,0 +1,29 @@
+name: App iPhone
+on:
+  push:
+    branches: [ignite-app]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen
+      - run: xcodegen generate
+      - name: Compilar
+        run: |
+          set -o pipefail
+          xcodebuild -project IGNITE.xcodeproj -scheme IGNITE -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
+      - name: Empaquetar
+        run: |
+          mkdir Payload
+          cp -R build/Build/Products/Release-iphoneos/IGNITE.app Payload/
+          zip -qry IGNITE.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: IGNITE
+          path: IGNITE.ipa
+          if-no-files-found: error
