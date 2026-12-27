@@ -11,8 +11,8 @@ targets:
       path: Info.plist
       properties:
         CFBundleDisplayName: IGNITE
-        CFBundleShortVersionString: "1.3"
-        CFBundleVersion: "4"
+        CFBundleShortVersionString: "1.4"
+        CFBundleVersion: "5"
         NSAppleMusicUsageDescription: Para reproducir tu playlist y sincronizar la guía de la clase.
         UILaunchScreen: {}
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
@@ -20,4 +20,4 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.ignite.claseguiada
         SWIFT_VERSION: "5.0"
-        TARGETED_DEVICE_FAMILY: "1.3"
+        TARGETED_DEVICE_FAMILY: "1.4"

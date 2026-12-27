@@ -417,24 +417,38 @@
     "pasos": [
      {
       "en": 0,
-      "esfuerzo": 4,
+      "esfuerzo": 8,
       "rpm": "64",
-      "accion": "Suelta carga",
-      "frase": "Lo tenéis. Quita resistencia y disfruta."
+      "accion": "Clímax, sentado",
+      "frase": "Última rampa y la mejor. Carga de montaña y a sentirla."
      },
      {
-      "en": 80,
-      "esfuerzo": 3,
+      "en": 60,
+      "esfuerzo": 9,
       "rpm": "64",
-      "accion": "Vuelta a la calma",
-      "frase": "Respira hondo. Hombros sueltos."
+      "accion": "De pie, a la cumbre",
+      "frase": "¡Arriba! Todos juntos hasta la cima."
      },
      {
-      "en": 160,
-      "esfuerzo": 2,
-      "rpm": "60",
-      "accion": "Muy suave",
-      "frase": "Frena poco a poco. Gran trabajo, equipo."
+      "en": 120,
+      "esfuerzo": 8,
+      "rpm": "64",
+      "accion": "Sentado, no sueltes",
+      "frase": "Abajo sin quitar carga. Prepara el último ataque."
+     },
+     {
+      "en": 150,
+      "esfuerzo": 10,
+      "rpm": "64",
+      "accion": "¡Clímax, de pie!",
+      "frase": "¡Ahora sí! Todo lo que te queda."
+     },
+     {
+      "en": 205,
+      "esfuerzo": 6,
+      "rpm": "64",
+      "accion": "Corona y respira",
+      "frase": "¡Cumbre! Quita resistencia, pero no pares las piernas."
      }
     ]
    }

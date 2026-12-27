@@ -75,6 +75,16 @@ final class Clase: NSObject, ObservableObject {
         if empezada { player.stop() }
         nombre = lista.name ?? "Playlist"
         canciones = lista.items
+        // Si la clase trae un orden propio, manda sobre el de la playlist.
+        if let orden = remotas.first(where: { limpio(nombre).contains(limpio($0.lista)) })?.orden {
+            let puesto = { (c: MPMediaItem) -> Int in
+                let t = self.limpio(c.title ?? "")
+                return orden.firstIndex(where: { t.hasPrefix(self.limpio($0)) }) ?? orden.count
+            }
+            canciones = canciones.enumerated()
+                .sorted { (puesto($0.element), $0.offset) < (puesto($1.element), $1.offset) }
+                .map { $0.element }
+        }
         aviso = canciones.isEmpty ? "Esta playlist está vacía." : ""
         var nuevos: [Tramo] = []
         for (i, c) in canciones.enumerated() {

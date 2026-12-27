@@ -2,6 +2,7 @@ name: App iPhone
 on:
   push:
     branches: [ignite-app]
+    paths-ignore: [clases.json]
   workflow_dispatch:
 permissions:
   contents: read
@@ -15,8 +16,8 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - run: brew install xcodegen
-      - run: xcodegen generate
+      - run: curl -sL https://github.com/yonaskolb/XcodeGen/releases/latest/download/xcodegen.zip -o /tmp/x.zip && unzip -q /tmp/x.zip -d /tmp/x
+      - run: /tmp/x/xcodegen/bin/xcodegen generate
       - name: Compilar
         run: |
           set -o pipefail

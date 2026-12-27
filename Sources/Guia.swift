@@ -9,6 +9,7 @@ struct Paso: Codable {
 
 struct ClaseGuiada: Codable {
     let lista: String
+    let orden: [String]?
     let canciones: [GuiaCancion]
 }
 
