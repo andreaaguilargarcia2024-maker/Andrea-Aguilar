@@ -1,1 +1,443 @@
-[]
+[
+ {
+  "lista": "IGNITE",
+  "canciones": [
+   {
+    "titulo": "Home To You",
+    "pasos": [
+     {
+      "en": 0,
+      "esfuerzo": 3,
+      "rpm": "64",
+      "accion": "Sentado, activa",
+      "frase": "Bienvenidos. Resistencia ligera desde el principio y sigue el bombo."
+     },
+     {
+      "en": 75,
+      "esfuerzo": 4,
+      "rpm": "64",
+      "accion": "Suma resistencia",
+      "frase": "Un punto más. Que las piernas noten el suelo."
+     },
+     {
+      "en": 160,
+      "esfuerzo": 5,
+      "rpm": "64",
+      "accion": "De pie, suave",
+      "frase": "Arriba, sin prisa. Despierta todo el cuerpo."
+     }
+    ]
+   },
+   {
+    "titulo": "LET ME BE",
+    "pasos": [
+     {
+      "en": 0,
+      "esfuerzo": 5,
+      "rpm": "57",
+      "accion": "Sentado, con carga",
+      "frase": "Abajo y suma resistencia. Pedalada lenta y con fuerza."
+     },
+     {
+      "en": 65,
+      "esfuerzo": 6,
+      "rpm": "57",
+      "accion": "De pie, con carga",
+      "frase": "Arriba. Pisa fuerte en cada golpe."
+     },
+     {
+      "en": 130,
+      "esfuerzo": 5,
+      "rpm": "57",
+      "accion": "Sentado, prepárate",
+      "frase": "Siéntate. Ahora empieza la montaña de verdad."
+     }
+    ]
+   },
+   {
+    "titulo": "Feel The Fire",
+    "pasos": [
+     {
+      "en": 0,
+      "esfuerzo": 6,
+      "rpm": "61",
+      "accion": "Empieza la montaña",
+      "frase": "Primera rampa. Resistencia de montaña y ritmo constante."
+     },
+     {
+      "en": 90,
+      "esfuerzo": 7,
+      "rpm": "61",
+      "accion": "Un punto más",
+      "frase": "Sube un punto. Empuja desde los talones."
+     },
+     {
+      "en": 180,
+      "esfuerzo": 7,
+      "rpm": "61",
+      "accion": "De pie, escala",
+      "frase": "Arriba. Cadera atrás y peso en las piernas."
+     }
+    ]
+   },
+   {
+    "titulo": "Can't Stop Us",
+    "pasos": [
+     {
+      "en": 0,
+      "esfuerzo": 7,
+      "rpm": "61",
+      "accion": "Montaña, sentado",
+      "frase": "Siéntate sin quitar resistencia. Esto sigue subiendo."
+     },
+     {
+      "en": 90,
+      "esfuerzo": 8,
+      "rpm": "61",
+      "accion": "Ataque 1, de pie",
+      "frase": "¡Ataque! Un punto más y arriba."
+     },
+     {
+      "en": 130,
+      "esfuerzo": 7,
+      "rpm": "61",
+      "accion": "Sentado, sostén",
+      "frase": "Abajo. Mantén la carga."
+     },
+     {
+      "en": 210,
+      "esfuerzo": 8,
+      "rpm": "61",
+      "accion": "Ataque 2, de pie",
+      "frase": "¡Segundo ataque! Arriba."
+     },
+     {
+      "en": 250,
+      "esfuerzo": 7,
+      "rpm": "61",
+      "accion": "Sentado, sostén",
+      "frase": "Abajo. Respira y sigue el golpe."
+     },
+     {
+      "en": 330,
+      "esfuerzo": 9,
+      "rpm": "61",
+      "accion": "Ataque 3, de pie",
+      "frase": "¡El último y el más duro!"
+     },
+     {
+      "en": 375,
+      "esfuerzo": 6,
+      "rpm": "61",
+      "accion": "Suelta un punto",
+      "frase": "Coronamos. Quita un punto y respira."
+     }
+    ]
+   },
+   {
+    "titulo": "Hymn for the Weekend",
+    "pasos": [
+     {
+      "en": 0,
+      "esfuerzo": 5,
+      "rpm": "95-102",
+      "accion": "Llano, piernas rápidas",
+      "frase": "Quita resistencia y suelta las piernas. Bebe agua."
+     },
+     {
+      "en": 80,
+      "esfuerzo": 6,
+      "rpm": "102",
+      "accion": "Llano a ritmo",
+      "frase": "Al ritmo de la música, sin rebotar en el sillín."
+     },
+     {
+      "en": 160,
+      "esfuerzo": 5,
+      "rpm": "95-102",
+      "accion": "Aguanta ligero",
+      "frase": "Mantén la velocidad con los hombros sueltos."
+     }
+    ]
+   },
+   {
+    "titulo": "Tactical Training",
+    "pasos": [
+     {
+      "en": 0,
+      "esfuerzo": 7,
+      "rpm": "75",
+      "accion": "Sentado, con carga",
+      "frase": "Añade resistencia. Cambiamos cada treinta segundos."
+     },
+     {
+      "en": 30,
+      "esfuerzo": 7,
+      "rpm": "75",
+      "accion": "De pie",
+      "frase": "Arriba, fuerte."
+     },
+     {
+      "en": 60,
+      "esfuerzo": 7,
+      "rpm": "75",
+      "accion": "Sentado",
+      "frase": "Abajo, con control."
+     },
+     {
+      "en": 90,
+      "esfuerzo": 8,
+      "rpm": "75",
+      "accion": "De pie, más carga",
+      "frase": "Arriba y un punto más."
+     },
+     {
+      "en": 120,
+      "esfuerzo": 7,
+      "rpm": "75",
+      "accion": "Sentado",
+      "frase": "Abajo. Vuelve la montaña."
+     }
+    ]
+   },
+   {
+    "titulo": "Touch The Fire",
+    "pasos": [
+     {
+      "en": 0,
+      "esfuerzo": 7,
+      "rpm": "61",
+      "accion": "Segunda montaña",
+      "frase": "Segunda montaña. Carga pesada, sentados."
+     },
+     {
+      "en": 90,
+      "esfuerzo": 7,
+      "rpm": "61",
+      "accion": "Un punto más",
+      "frase": "Un punto más. No pierdas el golpe."
+     },
+     {
+      "en": 180,
+      "esfuerzo": 8,
+      "rpm": "61",
+      "accion": "De pie, escala",
+      "frase": "Arriba. Paso largo y firme."
+     },
+     {
+      "en": 250,
+      "esfuerzo": 8,
+      "rpm": "61",
+      "accion": "Sentado, aguanta",
+      "frase": "Siéntate sin quitar nada."
+     }
+    ]
+   },
+   {
+    "titulo": "The Spark Inside",
+    "pasos": [
+     {
+      "en": 0,
+      "esfuerzo": 8,
+      "rpm": "61",
+      "accion": "De pie, escala",
+      "frase": "Arriba otra vez. Lo más duro de la subida."
+     },
+     {
+      "en": 60,
+      "esfuerzo": 8,
+      "rpm": "61",
+      "accion": "Sentado",
+      "frase": "Abajo, misma resistencia."
+     },
+     {
+      "en": 120,
+      "esfuerzo": 8,
+      "rpm": "61",
+      "accion": "De pie, escala",
+      "frase": "Arriba. Tú mandas en la bici."
+     },
+     {
+      "en": 180,
+      "esfuerzo": 9,
+      "rpm": "61",
+      "accion": "Sentado, a tope",
+      "frase": "Un punto más hasta el final de la canción."
+     }
+    ]
+   },
+   {
+    "titulo": "Desert Chant",
+    "pasos": [
+     {
+      "en": 0,
+      "esfuerzo": 4,
+      "rpm": "60-70",
+      "accion": "Respira, sentado",
+      "frase": "Quita resistencia. Respira hondo y bebe."
+     },
+     {
+      "en": 100,
+      "esfuerzo": 5,
+      "rpm": "60-70",
+      "accion": "Mira la cumbre",
+      "frase": "Concéntrate. Queda la cumbre."
+     }
+    ]
+   },
+   {
+    "titulo": "Time",
+    "pasos": [
+     {
+      "en": 0,
+      "esfuerzo": 7,
+      "rpm": "64",
+      "accion": "Sube, sentado",
+      "frase": "Vuelve la resistencia. La cima está ahí."
+     },
+     {
+      "en": 75,
+      "esfuerzo": 8,
+      "rpm": "64",
+      "accion": "Más resistencia",
+      "frase": "Un punto más."
+     },
+     {
+      "en": 145,
+      "esfuerzo": 9,
+      "rpm": "64",
+      "accion": "De pie, a la cumbre",
+      "frase": "¡Arriba! Hasta la cumbre."
+     }
+    ]
+   },
+   {
+    "titulo": "A Sky Full of Stars",
+    "pasos": [
+     {
+      "en": 0,
+      "esfuerzo": 7,
+      "rpm": "64",
+      "accion": "Sentado, prepárate",
+      "frase": "Cinco ataques con resistencia. Al golpe de la música."
+     },
+     {
+      "en": 30,
+      "esfuerzo": 9,
+      "rpm": "64",
+      "accion": "Ataque 1 de 5, de pie",
+      "frase": "¡Ahora! Arriba con todo."
+     },
+     {
+      "en": 60,
+      "esfuerzo": 7,
+      "rpm": "64",
+      "accion": "Sentado, recupera",
+      "frase": "Abajo. Baja un punto y respira."
+     },
+     {
+      "en": 90,
+      "esfuerzo": 9,
+      "rpm": "64",
+      "accion": "Ataque 2 de 5, de pie",
+      "frase": "¡Segundo! Más fuerte."
+     },
+     {
+      "en": 120,
+      "esfuerzo": 7,
+      "rpm": "64",
+      "accion": "Sentado, recupera",
+      "frase": "Abajo. Baja un punto y respira."
+     },
+     {
+      "en": 150,
+      "esfuerzo": 9,
+      "rpm": "64",
+      "accion": "Ataque 3 de 5, de pie",
+      "frase": "¡Tercero! Mitad del trabajo."
+     },
+     {
+      "en": 180,
+      "esfuerzo": 7,
+      "rpm": "64",
+      "accion": "Sentado, recupera",
+      "frase": "Abajo. Baja un punto y respira."
+     },
+     {
+      "en": 210,
+      "esfuerzo": 9,
+      "rpm": "64",
+      "accion": "Ataque 4 de 5, de pie",
+      "frase": "¡Cuarto! No aflojes."
+     },
+     {
+      "en": 240,
+      "esfuerzo": 7,
+      "rpm": "64",
+      "accion": "Sentado, recupera",
+      "frase": "Abajo. Baja un punto y respira."
+     },
+     {
+      "en": 270,
+      "esfuerzo": 9,
+      "rpm": "64",
+      "accion": "Ataque 5 de 5, de pie",
+      "frase": "¡El último! Todo lo que tengas."
+     }
+    ]
+   },
+   {
+    "titulo": "destroyer of worlds",
+    "pasos": [
+     {
+      "en": 0,
+      "esfuerzo": 8,
+      "rpm": "61",
+      "accion": "Esfuerzo sostenido",
+      "frase": "Último tema fuerte. Carga y ritmo. Baja un punto si lo necesitas."
+     },
+     {
+      "en": 90,
+      "esfuerzo": 8,
+      "rpm": "61",
+      "accion": "De pie, escala",
+      "frase": "Arriba, todos juntos."
+     },
+     {
+      "en": 165,
+      "esfuerzo": 9,
+      "rpm": "61",
+      "accion": "Final épico",
+      "frase": "¡Final! A tu nivel, pero sin parar."
+     }
+    ]
+   },
+   {
+    "titulo": "Free",
+    "pasos": [
+     {
+      "en": 0,
+      "esfuerzo": 4,
+      "rpm": "64",
+      "accion": "Suelta carga",
+      "frase": "Lo tenéis. Quita resistencia y disfruta."
+     },
+     {
+      "en": 80,
+      "esfuerzo": 3,
+      "rpm": "64",
+      "accion": "Vuelta a la calma",
+      "frase": "Respira hondo. Hombros sueltos."
+     },
+     {
+      "en": 160,
+      "esfuerzo": 2,
+      "rpm": "60",
+      "accion": "Muy suave",
+      "frase": "Frena poco a poco. Gran trabajo, equipo."
+     }
+    ]
+   }
+  ]
+ }
+]
