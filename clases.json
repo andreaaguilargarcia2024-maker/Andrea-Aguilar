@@ -24,91 +24,260 @@
     "ritmo": 1.0,
     "pasos": [
      {
-      "en": 0,
+      "en": 0.0,
+      "esfuerzo": 4,
+      "rpm": "86",
+      "accion": "Llano: sentado",
+      "frase": "Bienvenidos. Carga ligera y piernas rápidas."
+     },
+     {
+      "en": 89.82,
       "esfuerzo": 5,
       "rpm": "86",
-      "accion": "Llano rápido, calienta",
-      "frase": "Bienvenidos. Carga ligera y piernas rápidas."
+      "accion": "Llano: sentado",
+      "frase": "Abajo, mantén la carga."
      }
-    ]
+    ],
+    "hasta": 179.65
    },
    {
     "titulo": "Tactical Training",
     "ritmo": 1.1,
     "pasos": [
      {
-      "en": 0,
+      "en": 0.0,
+      "esfuerzo": 5,
+      "rpm": "75",
+      "accion": "Llano: sentado",
+      "frase": "Sentados."
+     },
+     {
+      "en": 25.6,
       "esfuerzo": 7,
       "rpm": "75",
-      "accion": "Llano: 4 sentado, 4 de pie en 2",
-      "frase": "Saltos. Cuatro sentado, cuatro de pie en posición dos."
+      "accion": "Llano: saltos 4 y 4 en 2",
+      "frase": "Saltos. Cuatro sentado, cuatro de pie."
+     },
+     {
+      "en": 76.8,
+      "esfuerzo": 5,
+      "rpm": "75",
+      "accion": "Llano: sentado",
+      "frase": "Abajo, mantén la carga."
+     },
+     {
+      "en": 102.4,
+      "esfuerzo": 7,
+      "rpm": "75",
+      "accion": "Llano: saltos 4 y 4 en 2",
+      "frase": "Otra vez saltos."
      }
-    ]
+    ],
+    "hasta": 153.6
    },
    {
     "titulo": "Feel The Fire",
     "ritmo": 1.0,
     "pasos": [
      {
-      "en": 0,
+      "en": 0.0,
       "esfuerzo": 6,
       "rpm": "61",
-      "accion": "Montaña 1, empieza",
-      "frase": "Primera montaña. Pon carga y sigue el ritmo."
+      "accion": "Montaña 1: sentado",
+      "frase": "Primera montaña. Pon carga."
+     },
+     {
+      "en": 62.69,
+      "esfuerzo": 7,
+      "rpm": "61",
+      "accion": "Montaña 1: de pie, en 3",
+      "frase": "¡Arriba!"
+     },
+     {
+      "en": 94.04,
+      "esfuerzo": 6,
+      "rpm": "61",
+      "accion": "Montaña 1: sentado",
+      "frase": "Abajo, mantén la carga."
+     },
+     {
+      "en": 125.39,
+      "esfuerzo": 8,
+      "rpm": "61",
+      "accion": "Montaña 1: de pie, en 3",
+      "frase": "De pie."
+     },
+     {
+      "en": 156.73,
+      "esfuerzo": 6,
+      "rpm": "61",
+      "accion": "Montaña 1: sentado",
+      "frase": "Siéntate y respira."
      }
-    ]
+    ],
+    "hasta": 188.08
    },
    {
     "titulo": "Can't Stop Us",
     "ritmo": 1.02,
     "pasos": [
      {
-      "en": 0,
+      "en": 62.44,
       "esfuerzo": 7,
       "rpm": "61",
-      "accion": "Montaña 1, sube",
-      "frase": "Seguimos subiendo. Un punto más."
+      "accion": "Montaña 1: sentado",
+      "frase": "Sentados."
+     },
+     {
+      "en": 93.66,
+      "esfuerzo": 8,
+      "rpm": "61",
+      "accion": "Montaña 1: de pie, en 3",
+      "frase": "¡Arriba!"
+     },
+     {
+      "en": 124.88,
+      "esfuerzo": 7,
+      "rpm": "61",
+      "accion": "Montaña 1: sentado",
+      "frase": "Abajo, mantén la carga."
+     },
+     {
+      "en": 156.1,
+      "esfuerzo": 8,
+      "rpm": "61",
+      "accion": "Montaña 1: de pie, en 3",
+      "frase": "De pie."
+     },
+     {
+      "en": 218.54,
+      "esfuerzo": 7,
+      "rpm": "61",
+      "accion": "Montaña 1: sentado",
+      "frase": "Siéntate y respira."
      }
-    ]
+    ],
+    "hasta": 249.76,
+    "desde": 62.44
    },
    {
     "titulo": "destroyer of worlds",
     "ritmo": 1.04,
     "pasos": [
      {
-      "en": 0,
+      "en": 0.0,
+      "esfuerzo": 7,
+      "rpm": "61",
+      "accion": "Montaña 1: sentado",
+      "frase": "Sentados."
+     },
+     {
+      "en": 31.35,
       "esfuerzo": 8,
       "rpm": "61",
-      "accion": "Montaña 1, cima",
-      "frase": "Cima de la primera montaña. Un punto más."
+      "accion": "Montaña 1: de pie, en 3",
+      "frase": "¡Arriba!"
+     },
+     {
+      "en": 62.69,
+      "esfuerzo": 7,
+      "rpm": "61",
+      "accion": "Montaña 1: sentado",
+      "frase": "Abajo, mantén la carga."
+     },
+     {
+      "en": 94.04,
+      "esfuerzo": 9,
+      "rpm": "61",
+      "accion": "Montaña 1: de pie, en 3",
+      "frase": "De pie."
+     },
+     {
+      "en": 125.39,
+      "esfuerzo": 7,
+      "rpm": "61",
+      "accion": "Montaña 1: sentado",
+      "frase": "Siéntate y respira."
+     },
+     {
+      "en": 156.73,
+      "esfuerzo": 9,
+      "rpm": "61",
+      "accion": "Montaña 1: de pie, en 3",
+      "frase": "¡Arriba otra vez!"
      }
-    ]
+    ],
+    "hasta": 188.08
    },
    {
     "titulo": "Hymn for the Weekend",
     "ritmo": 1.0,
     "pasos": [
      {
-      "en": 0,
+      "en": 0.0,
+      "esfuerzo": 5,
+      "rpm": "102",
+      "accion": "Llano: sentado",
+      "frase": "Llano. Quita carga y suelta las piernas."
+     },
+     {
+      "en": 37.65,
       "esfuerzo": 7,
       "rpm": "102",
       "accion": "Llano: running de pie en 2",
-      "frase": "Running. De pie en posición dos, piernas rápidas y sin rebotar."
+      "frase": "Running. Arriba y corre."
+     },
+     {
+      "en": 75.29,
+      "esfuerzo": 5,
+      "rpm": "102",
+      "accion": "Llano: sentado",
+      "frase": "Abajo, mantén la carga."
+     },
+     {
+      "en": 112.94,
+      "esfuerzo": 7,
+      "rpm": "102",
+      "accion": "Llano: running de pie en 2",
+      "frase": "Running otra vez."
      }
-    ]
+    ],
+    "hasta": 150.59
    },
    {
     "titulo": "Afterglow",
     "ritmo": 1.0,
     "pasos": [
      {
-      "en": 0,
+      "en": 0.0,
+      "esfuerzo": 5,
+      "rpm": "87",
+      "accion": "Llano: sentado",
+      "frase": "Seguimos en llano, sentados."
+     },
+     {
+      "en": 44.14,
       "esfuerzo": 7,
       "rpm": "87",
-      "accion": "Llano: 4 sentado, 4 de pie en 2",
-      "frase": "Seguimos. Cuatro sentado, cuatro de pie en posición dos."
+      "accion": "Llano: saltos 4 y 4 en 2",
+      "frase": "Saltos. Cuatro sentado, cuatro de pie."
+     },
+     {
+      "en": 88.28,
+      "esfuerzo": 6,
+      "rpm": "87",
+      "accion": "Llano: sentado",
+      "frase": "Abajo, mantén la carga."
+     },
+     {
+      "en": 132.41,
+      "esfuerzo": 7,
+      "rpm": "87",
+      "accion": "Llano: saltos 4 y 4 en 2",
+      "frase": "Otra vez saltos."
      }
-    ]
+    ],
+    "hasta": 176.55
    },
    {
     "titulo": "Desert Chant",
@@ -118,75 +287,221 @@
       "en": 0,
       "esfuerzo": 4,
       "rpm": "60-70",
-      "accion": "Respira",
-      "frase": "Respira y bebe. Viene la montaña final."
+      "accion": "Respira y bebe",
+      "frase": "Quita carga. Bebe y respira."
      }
-    ]
+    ],
+    "hasta": 120
    },
    {
     "titulo": "Touch The Fire",
     "ritmo": 1.02,
     "pasos": [
      {
-      "en": 0,
+      "en": 0.0,
       "esfuerzo": 6,
       "rpm": "61",
-      "accion": "Montaña final, empieza",
+      "accion": "Montaña final: sentado",
       "frase": "Montaña final. Pon carga."
+     },
+     {
+      "en": 62.95,
+      "esfuerzo": 7,
+      "rpm": "61",
+      "accion": "Montaña final: de pie, en 3",
+      "frase": "¡Arriba!"
+     },
+     {
+      "en": 94.43,
+      "esfuerzo": 7,
+      "rpm": "61",
+      "accion": "Montaña final: sentado",
+      "frase": "Abajo, mantén la carga."
+     },
+     {
+      "en": 157.38,
+      "esfuerzo": 8,
+      "rpm": "61",
+      "accion": "Montaña final: de pie, en 3",
+      "frase": "De pie."
      }
-    ]
+    ],
+    "hasta": 188.85
    },
    {
     "titulo": "The Spark Inside",
     "ritmo": 1.03,
     "pasos": [
      {
-      "en": 0,
+      "en": 0.0,
       "esfuerzo": 7,
       "rpm": "61",
-      "accion": "Montaña final, sube",
-      "frase": "Seguimos subiendo. Un punto más."
+      "accion": "Montaña final: sentado",
+      "frase": "Sentados."
+     },
+     {
+      "en": 31.22,
+      "esfuerzo": 8,
+      "rpm": "61",
+      "accion": "Montaña final: de pie, en 3",
+      "frase": "¡Arriba!"
+     },
+     {
+      "en": 62.44,
+      "esfuerzo": 7,
+      "rpm": "61",
+      "accion": "Montaña final: sentado",
+      "frase": "Abajo, mantén la carga."
+     },
+     {
+      "en": 93.66,
+      "esfuerzo": 8,
+      "rpm": "61",
+      "accion": "Montaña final: de pie, en 3",
+      "frase": "De pie."
+     },
+     {
+      "en": 156.1,
+      "esfuerzo": 7,
+      "rpm": "61",
+      "accion": "Montaña final: sentado",
+      "frase": "Siéntate y respira."
      }
-    ]
+    ],
+    "hasta": 187.32
    },
    {
     "titulo": "Time",
     "ritmo": 1.0,
     "pasos": [
      {
-      "en": 0,
+      "en": 0.0,
+      "esfuerzo": 7,
+      "rpm": "64",
+      "accion": "Montaña final: sentado",
+      "frase": "Sentados."
+     },
+     {
+      "en": 60.0,
       "esfuerzo": 8,
       "rpm": "64",
-      "accion": "Montaña final, más arriba",
-      "frase": "Un punto más. Vamos hacia arriba."
+      "accion": "Montaña final: de pie, en 3",
+      "frase": "¡Arriba!"
+     },
+     {
+      "en": 90.0,
+      "esfuerzo": 7,
+      "rpm": "64",
+      "accion": "Montaña final: sentado",
+      "frase": "Abajo, mantén la carga."
+     },
+     {
+      "en": 120.0,
+      "esfuerzo": 8,
+      "rpm": "64",
+      "accion": "Montaña final: de pie, en 3",
+      "frase": "De pie."
+     },
+     {
+      "en": 150.0,
+      "esfuerzo": 7,
+      "rpm": "64",
+      "accion": "Montaña final: sentado",
+      "frase": "Siéntate y respira."
+     },
+     {
+      "en": 180.0,
+      "esfuerzo": 9,
+      "rpm": "64",
+      "accion": "Montaña final: de pie, en 3",
+      "frase": "¡Arriba otra vez!"
      }
-    ]
+    ],
+    "hasta": 210.0
    },
    {
     "titulo": "A Sky Full of Stars",
     "ritmo": 1.02,
     "pasos": [
      {
-      "en": 0,
+      "en": 0.0,
+      "esfuerzo": 7,
+      "rpm": "64",
+      "accion": "Montaña final: sentado",
+      "frase": "Sentados."
+     },
+     {
+      "en": 60.0,
+      "esfuerzo": 8,
+      "rpm": "64",
+      "accion": "Montaña final: de pie, en 3",
+      "frase": "¡Arriba!"
+     },
+     {
+      "en": 90.0,
+      "esfuerzo": 7,
+      "rpm": "64",
+      "accion": "Montaña final: sentado",
+      "frase": "Abajo, mantén la carga."
+     },
+     {
+      "en": 120.0,
       "esfuerzo": 9,
       "rpm": "64",
-      "accion": "Montaña final, antes de la cumbre",
-      "frase": "Mantén la carga. La cumbre está cerca."
+      "accion": "Montaña final: de pie, en 3",
+      "frase": "De pie."
+     },
+     {
+      "en": 180.0,
+      "esfuerzo": 7,
+      "rpm": "64",
+      "accion": "Montaña final: sentado",
+      "frase": "Siéntate y respira."
+     },
+     {
+      "en": 210.0,
+      "esfuerzo": 9,
+      "rpm": "64",
+      "accion": "Montaña final: de pie, en 3",
+      "frase": "¡Arriba otra vez!"
      }
-    ]
+    ],
+    "hasta": 240.0
    },
    {
     "titulo": "Free",
     "ritmo": 1.05,
     "pasos": [
      {
-      "en": 0,
+      "en": 0.0,
+      "esfuerzo": 8,
+      "rpm": "64",
+      "accion": "Clímax: sentado",
+      "frase": "La cumbre. Todo lo que te queda."
+     },
+     {
+      "en": 30.0,
+      "esfuerzo": 9,
+      "rpm": "64",
+      "accion": "Clímax: de pie, en 3",
+      "frase": "¡Arriba!"
+     },
+     {
+      "en": 90.0,
+      "esfuerzo": 8,
+      "rpm": "64",
+      "accion": "Clímax: sentado",
+      "frase": "Abajo, mantén la carga."
+     },
+     {
+      "en": 120.0,
       "esfuerzo": 10,
       "rpm": "64",
-      "accion": "Clímax",
-      "frase": "Esta es la cumbre. Todo lo que te queda."
+      "accion": "Clímax: de pie, en 3",
+      "frase": "De pie."
      }
-    ]
+    ],
+    "hasta": 210.0
    },
    {
     "titulo": "LET ME BE",
@@ -196,10 +511,11 @@
       "en": 0,
       "esfuerzo": 3,
       "rpm": "57",
-      "accion": "Baja y respira",
+      "accion": "Vuelta a la calma",
       "frase": "Lo tenéis. Quita carga y respira."
      }
-    ]
+    ],
+    "hasta": 120
    },
    {
     "titulo": "Home To You",
@@ -212,7 +528,8 @@
       "accion": "Vuelta a la calma",
       "frase": "Muy suave. Gran trabajo, equipo."
      }
-    ]
+    ],
+    "hasta": 180
    }
   ]
  }
